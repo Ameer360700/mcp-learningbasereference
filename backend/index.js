@@ -26,7 +26,7 @@ async function main() {
   //any number of questions can be asked, it asks y/n if you want to go further or not
   let running = true;
   while (running) {
-    const userPrompt = await askUser("\n🧮 Math question: ");
+    const userPrompt = await askUser("\n🧮 Enter prompt: ");
     if (!userPrompt.trim()) continue;
 
     // mcp client to AI Call making the decision

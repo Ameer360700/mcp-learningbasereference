@@ -33,6 +33,7 @@ export class OllamaClient {
   - User: "What is the value when we subtract 30 from 80?" -> {"name": "subtract", "a": 80, "b": 30}
   - User: "Take away 10 from 100" -> {"name": "subtract", "a": 100, "b": 10}
   - User: "Read the sales table" -> {"name": "readdatadb", "tableName": "sales"}
+  - User: "What are the details of the sales table" -> {"name": "readdatadb", "tableName": "sales"}
   - User: "Show me 3 rows from sales table" -> {"name": "limitrows", "tableName": "sales", "limit": 3}
   - User: "What are the details of first 2 items in sales table?" -> {"name": "limitrows", "tableName": "sales", "limit": 2}
   
