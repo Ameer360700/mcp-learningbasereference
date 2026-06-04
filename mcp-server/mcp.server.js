@@ -48,7 +48,7 @@ async function startServer() {
       // the error and displays the error message
       async (args) => {
         try {
-          const result = plugin.handler(args);
+          const result = await plugin.handler(args); //for data retrieval, we added 'await' si
           return { content: [{ type: "text", text: String(result) }] };
         } catch (error) {
           return { 

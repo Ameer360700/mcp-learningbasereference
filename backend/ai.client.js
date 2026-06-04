@@ -32,6 +32,7 @@ export class OllamaClient {
   - User: "What is 5 plus 3?" -> {"name": "add", "a": 5, "b": 3}
   - User: "What is the value when we subtract 30 from 80?" -> {"name": "subtract", "a": 80, "b": 30}
   - User: "Take away 10 from 100" -> {"name": "subtract", "a": 100, "b": 10}
+  - User: "Read the sales table" -> {"name": "readdatadb", "tableName": "sales"}
 
   User Question: "${userPrompt}"
   Only JSON. No extra conversational text or markdown code blocks.

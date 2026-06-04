@@ -34,7 +34,9 @@ async function main() {
     console.log(`🤖 AI decides: ${decision.name}(${decision.a}, ${decision.b})`);
 
     // mcp client to MCP server call, here the tool needed for this decision is fetched
-    const result = await mcp.callTool(decision.name, { a: decision.a, b: decision.b });
+    //const result = await mcp.callTool(decision.name, { a: decision.a, b: decision.b }); changing from this to
+    const { name, ...args } = decision;
+    const result = await mcp.callTool(name, args);
    
 
     // mcp client to AI Call , giving the summarized result after getting answer from the mcp-server
