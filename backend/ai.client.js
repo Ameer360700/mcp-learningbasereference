@@ -36,6 +36,8 @@ export class OllamaClient {
   - User: "What are the details of the sales table" -> {"name": "readdatadb", "tableName": "sales"}
   - User: "Show me 3 rows from sales table" -> {"name": "limitrows", "tableName": "sales", "limit": 3}
   - User: "What are the details of first 2 items in sales table?" -> {"name": "limitrows", "tableName": "sales", "limit": 2}
+  - User: "Display the products from sales table with price exceeding 75" -> {"name": "filterbyamountexceed", "tableName": "sales", "amount": 75}
+  - User: "What are the products from sales table with amount > 80?" -> {"name": "filterbyamountexceed", "tableName": "sales", "amount": 80}
   
 
   User Question: "${userPrompt}"
