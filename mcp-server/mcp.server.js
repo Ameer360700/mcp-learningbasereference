@@ -34,6 +34,8 @@ async function startServer() {
       if (paramType === "number") schemaObj[paramName] = z.number();
       else if (paramType === "string") schemaObj[paramName] = z.string();
       else if (paramType === "boolean") schemaObj[paramName] = z.boolean();
+      else if (paramType === "number?") schemaObj[paramName] = z.number().nullable().optional(); //for filterbydate
+      else if (paramType === "string?") schemaObj[paramName] = z.string().nullable().optional(); //for filterbydate
     }
     
     mcpServer.registerTool(
