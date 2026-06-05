@@ -31,10 +31,7 @@ export class OllamaClient {
 
 
   EXAMPLES:
-  - User: "Read the sales table" -> {"name": "readdatadb", "tableName": "sales"}
   - User: "Show me 3 rows from sales" -> {"name": "limitrows", "tableName": "sales", "limit": 3}
-  - User: "Show products with price exceeding 75" -> {"name": "filterbyamountexceed", "tableName": "sales", "amount": 75}
-  - User: "Show sales from January" -> {"name": "filterbymonth", "month": 1}
   - User: "Add product Mouse worth 50 on 2024-06-01" -> {"name": "insertsales", "productName": "Mouse", "amount": 50, "saleDate": "2024-06-01"}
   - User: "Create a table called orders" -> {"name": "createtable", "tableName": "orders"}
   - User: "Add an order for John who bought Laptop quantity 2 worth 2400 on 2024-06-01" -> {"name": "insertorders", "customerName": "John", "productName": "Laptop", "quantity": 2, "totalAmount": 2400, "orderDate": "2024-06-01"}
@@ -49,6 +46,10 @@ export class OllamaClient {
   - User: "Filter products by sale date in 2025" -> {"name": "filterbydate", "year": 2025}
   - User: "Show products available for delivery in August 2025" -> {"name": "filterbydate", "year": 2025, "month": 8}
   - User: "Which products are scheduled for sale on 24th December 2025?" -> {"name": "filterbydate", "year": 2025, "month": 12, "day": 24}
+  - User: "Display the sales table" -> {"name": "dynamicselect", "tableName": "sales"}
+  - User: "Show the details in orders table" -> {"name": "dynamicselect", "tableName": "orders"}
+  - User: "Show customers who spent more than 1000" -> {"name": "dynamicselect", "tableName": "orders", "condition": "total_amount > 1000"}
+  - User: "Show products with prices less than 300" -> {"name": "dynamicselect", "tableName": "sales","condition": "amount < 300"}
 
   User Question: "${userPrompt}"
   Only JSON. No extra conversational text or markdown code blocks.
