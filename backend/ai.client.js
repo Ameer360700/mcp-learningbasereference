@@ -2,7 +2,7 @@ import axios from "axios";
 
 //Here we decide the model and the url of Ollama
 export class OllamaClient {
-  constructor(modelName = "llama3.2:3b", url = "http://localhost:11434/api/generate") {
+   constructor(modelName = "qwen2.5:7b", url = "http://localhost:11434/api/generate"){
     this.modelName = modelName;
     this.url = url;
   }
@@ -29,41 +29,52 @@ export class OllamaClient {
   - Never return multiple JSON objects
   - No extra text or markdown
 
+  CRITICAL RULE FOR HAVING:
+  HAVING clause must always use an aggregate function.
+  CORRECT: "having": "SUM(total_amount) > 1000"
+  INCORRECT: "having": "total_amount > 1000"
+
+  CRITICAL RULE FOR LIKE:
+  Always use ILIKE instead of LIKE for case-insensitive search.
+  - Contains: "product_name ILIKE '%word%'"
+  - Starts with: "column ILIKE 'word%'"
+  - Ends with: "column ILIKE '%word'"
+
+  CRITICAL RULE FOR JOIN:
+  joinOn must always use table.column format on both sides.
+  CORRECT: "joinOn": "orders.product_name = sales.product_name"
+  INCORRECT: "joinOn": "product_name = product_name"
 
   EXAMPLES:
-  - User: "Show me 3 rows from sales" -> {"name": "limitrows", "tableName": "sales", "limit": 3}
-  - User: "Create a table called orders" -> {"name": "createtable", "tableName": "orders"}
-  - User: "Show purchase history of John" -> {"name": "customerpurchasehistory", "customerName": "John"}
-  - User: "Filter products by sale date in 2025" -> {"name": "filterbydate", "year": 2025}
-  - User: "Show products available for delivery in August 2025" -> {"name": "filterbydate", "year": 2025, "month": 8}
-  - User: "Which products are scheduled for sale on 24th December 2025?" -> {"name": "filterbydate", "year": 2025, "month": 12, "day": 24}
-  - User: "Display the sales table" -> {"name": "dynamicselect", "tableName": "sales"}
-  - User: "Show the details in orders table" -> {"name": "dynamicselect", "tableName": "orders"}
+  - User: "Show the sales table" -> {"name": "dynamicselect", "tableName": "sales"}
   - User: "Show customers who spent more than 1000" -> {"name": "dynamicselect", "tableName": "orders", "condition": "total_amount > 1000"}
-  - User: "Show products with prices less than 300" -> {"name": "dynamicselect", "tableName": "sales","condition": "amount < 300"}
-  - User: "Show customers whose quantity is less than 3" -> {"name": "dynamicselect", "tableName": "orders", "condition": "quantity < 3"}
-  - User: "Show orders where quantity is more than 5" -> {"name": "dynamicselect", "tableName": "orders", "condition": "quantity > 5"}
+  - User: "Show me 3 rows from sales" -> {"name": "limitrows", "tableName": "sales", "limit": 3}
+  - User: "Filter products by sale date in 2025" -> {"name": "filterbydate", "year": 2025}
+  - User: "Show products available on 24th December 2025" -> {"name": "filterbydate", "year": 2025, "month": 12, "day": 24}
+  - User: "Show purchase history of John" -> {"name": "customerpurchasehistory", "customerName": "John"}
   - User: "Add a product Mouse worth 200 on 2025-10-10" -> {"name": "dynamicinsert", "tableName": "sales", "productName": "Mouse", "amount": 200, "saleDate": "2025-10-10"}
   - User: "Insert order for John who bought 2 Laptops worth 2400 on 2025-08-10" -> {"name": "dynamicinsert", "tableName": "orders", "customerName": "John", "productName": "Laptop", "quantity": 2, "totalAmount": 2400, "orderDate": "2025-08-10"}
-  - User: "Add an order for Emma who purchased 3 Phones worth 2400 on 2025-07-10" -> {"name": "dynamicinsert", "tableName": "orders", "customerName": "Emma", "productName": "Phone", "quantity": 3, "totalAmount": 2400, "orderDate": "2025-07-10"}
   - User: "Delete Laptop from sales" -> {"name": "dynamicdelete", "tableName": "sales", "condition": "product_name = 'Laptop'"}
-  - User: "Remove order with id 13 from orders" -> {"name": "dynamicdelete", "tableName": "orders", "condition": "id = 13"}
-  - User: "Delete orders from Emma" -> {"name": "dynamicdelete", "tableName": "orders", "condition": "customer_name = 'Emma'"}
   - User: "How many orders did each customer make?" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "COUNT", "column": "*", "groupBy": "customer_name"}
-  - User: "What is the total amount spent by each customer?" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "SUM", "column": "total_amount", "groupBy": "customer_name"}
-  - User: "What is the total revenue per product?" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "SUM", "column": "total_amount", "groupBy": "product_name"}
-  - User: "Who made the least expensive purchase?" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "MIN", "column": "total_amount", "groupBy": "customer_name"}
   - User: "Update sale date of Laptop to 2025-10-10" -> {"name": "dynamicupdate", "tableName": "sales", "column": "sale_date", "value": "2025-10-10", "condition": "product_name = 'Laptop'"}
-  - User: "Update the price of Phone to 500" -> {"name": "dynamicupdate", "tableName": "sales", "column": "amount", "value": "500", "condition": "product_name = 'Phone'"}
-  - User: "Update customer name of order 5 to Ali" -> {"name": "dynamicupdate", "tableName": "orders", "column": "customer_name", "value": "Ali", "condition": "id = 5"}
   - User: "Add a discount column to sales" -> {"name": "dynamicalter", "tableName": "sales", "operation": "ADD", "columnName": "discount", "columnType": "NUMERIC(10,2)"}
-  - User: "Drop the discount column from sales" -> {"name": "dynamicalter", "tableName": "sales", "operation": "DROP", "columnName": "discount"}
-  - User: "Add a status column to orders" -> {"name": "dynamicalter", "tableName": "orders", "operation": "ADD", "columnName": "status", "columnType": "VARCHAR(50)"}
-  - User: "Create a table called employees with name and salary" -> {"name": "dynamiccreatetable", "tableName": "employees", "columns": "name VARCHAR(100), salary NUMERIC(10,2)"}  
-  - User: "Create a products table with product_name and price and stock" -> {"name": "dynamiccreatetable", "tableName": "products", "columns": "product_name VARCHAR(100), price NUMERIC(10,2), stock INTEGER"}
+  - User: "Create a table called employees with name and salary" -> {"name": "dynamiccreatetable", "tableName": "employees", "columns": "name VARCHAR(100), salary NUMERIC(10,2)"}
   - User: "Drop the employees table" -> {"name": "dynamicdroptable", "tableName": "employees"}
-  - User: "Delete the products table" -> {"name": "dynamicdroptable", "tableName": "products"}
-
+  - User: "Show sales sorted by amount" -> {"name": "dynamicselect", "tableName": "sales", "orderBy": "amount", "orderDirection": "ASC"}
+  - User: "Show sales sorted by amount highest first" -> {"name": "dynamicselect", "tableName": "sales", "orderBy": "amount", "orderDirection": "DESC"}
+  - User: "Show orders sorted by order date" -> {"name": "dynamicselect", "tableName": "orders", "orderBy": "order_date", "orderDirection": "ASC"}
+  - User: "Show customers who spent more than 1000 in total" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "SUM", "column": "total_amount", "groupBy": "customer_name", "having": "SUM(total_amount) > 1000"}
+  - User: "Show total quantity of each product where total spent is more than 1000" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "SUM", "column": "quantity", "groupBy": "product_name", "having": "SUM(total_amount) > 1000"}
+  - User: "Show John's orders above 1000" -> {"name": "dynamicselect", "tableName": "orders", "condition": "customer_name = 'John' AND total_amount > 1000"}
+  - User: "Show sales with amount between 200 and 500" -> {"name": "dynamicselect", "tableName": "sales", "condition": "amount >= 200 AND amount <= 500"}
+  - User: "Show orders where total amount is between 500 and 2000" -> {"name": "dynamicselect", "tableName": "orders", "condition": "total_amount BETWEEN 500 AND 2000"}
+  - User: "Show orders from John or Sarah" -> {"name": "dynamicselect", "tableName": "orders", "condition": "customer_name = 'John' OR customer_name = 'Sarah'"}
+  - User: "Show products containing phone in name" -> {"name": "dynamicselect", "tableName": "sales", "condition": "product_name ILIKE '%phone%'"}
+  - User: "Find customers whose name starts with J" -> {"name": "dynamicselect", "tableName": "orders", "condition": "customer_name ILIKE 'J%'"}
+  - User: "Show products ending with s" -> {"name": "dynamicselect", "tableName": "sales", "condition": "product_name ILIKE '%s'"}
+  - User: "Show all orders with their product details" -> {"name": "dynamicjoin", "table1": "orders", "table2": "sales", "joinOn": "orders.product_name = sales.product_name"}
+  - User: "Show John's orders with product sale dates" -> {"name": "dynamicjoin", "table1": "orders", "table2": "sales", "joinOn": "orders.product_name = sales.product_name", "condition": "orders.customer_name = 'John'"}
+  - User: "Show orders with product details sorted by total amount" -> {"name": "dynamicjoin", "table1": "orders", "table2": "sales", "joinOn": "orders.product_name = sales.product_name", "orderBy": "orders.total_amount", "orderDirection": "DESC"}
   
   User Question: "${userPrompt}"
   Only JSON. No extra conversational text or markdown code blocks.
@@ -80,14 +91,12 @@ export class OllamaClient {
   async getSummarizeResult(userPrompt, answer) {
   const prompt = `You are a data summarizer.
   Based on the user question: "${userPrompt}"
-  Summarize this data in plain text: "${answer}"
-
+  Summarize this data in simple plain text sentences: "${answer}"
   Rules:
-  - Report EXACTLY what the data says, nothing more
-  - Do NOT make up, assume, or add any data
-  - Display each item clearly if the data contains a list
-  - If the data is empty or shows an error, report that clearly
-  - Include ALL fields present in the data without skipping any`;
+  - Never return raw JSON
+  - Report EXACTLY what the data says
+  - Include ALL fields
+  - Keep it concise and readable`;
 
   const response = await this.ask(prompt);
   let cleaned = response.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
