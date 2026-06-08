@@ -3,17 +3,20 @@ import pool from '../../db.js';
 export default {
   name: "dynamicjoin",
   category: "database",
-  description: "Perform a JOIN between any two tables with an optional condition",
+  description: "Perform a JOIN between two or three tables with optional condition and sorting",
   params: {
     table1: "string",
     table2: "string",
     joinOn: "string",
+    table3: "string?",
+    joinOn2: "string?",
     condition: "string?",
     orderBy: "string?",
     orderDirection: "string?"
   },
-  handler: async ({ table1, table2, joinOn, condition, orderBy, orderDirection }) => {
+  handler: async ({ table1, table2, joinOn, table3, joinOn2, condition, orderBy, orderDirection }) => {
 
+    const hasTable3 = table3 !== null && table3 !== undefined;
     const hasCondition = condition !== null && condition !== undefined;
     const hasOrderBy = orderBy !== null && orderBy !== undefined;
     const direction = orderDirection === "DESC" ? "DESC" : "ASC";
@@ -21,6 +24,10 @@ export default {
     let query = `SELECT * FROM ${table1} 
                  INNER JOIN ${table2} 
                  ON ${joinOn}`;
+
+    if (hasTable3 && joinOn2) {
+      query += ` INNER JOIN ${table3} ON ${joinOn2}`;
+    }
 
     if (hasCondition) {
       query += ` WHERE ${condition}`;
@@ -33,13 +40,13 @@ export default {
     const result = await pool.query(query);
 
     if (result.rows.length === 0) {
-      return `No matching data found between ${table1} and ${table2}.`;
+      return `No matching data found.`;
     }
 
     const summary = result.rows.map(row =>
       Object.entries(row).map(([key, value]) => `${key}: ${value}`).join(' | ')
     ).join('\n');
 
-    return `Join results between ${table1} and ${table2}:\n${summary}`;
+    return `Join results:\n${summary}`;
   }
 };

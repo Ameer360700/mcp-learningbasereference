@@ -45,9 +45,31 @@ export class OllamaClient {
   CORRECT: "joinOn": "orders.product_name = sales.product_name"
   INCORRECT: "joinOn": "product_name = product_name"
 
+  CRITICAL RULE FOR INSERT:
+  Always use columns and values format.
+  columns must match the exact column names of the table.
+  values must be in the same order as columns.
+
+  CRITICAL RULE FOR JOIN:
+  - For queries involving city, email or phone use customers table
+  - joinOn must always use table.column = table.column format
+  - For 3 table joins always include table3 and joinOn2
+  - city, email, phone_number columns exist only in customers table
+  - product_name, amount, sale_date columns exist only in sales table
+  - quantity, total_amount, order_date columns exist only in orders table
+
+  CRITICAL RULE FOR JSON:
+  Always close all strings with " before closing with }
+  CORRECT: "condition": "city ILIKE '%ab%'"}
+  INCORRECT: "condition": "city ILIKE '%ab%'} 
+
   EXAMPLES:
   - User: "Show the sales table" -> {"name": "dynamicselect", "tableName": "sales"}
   - User: "Show customers who spent more than 1000" -> {"name": "dynamicselect", "tableName": "orders", "condition": "total_amount > 1000"}
+  - User: "Show John's orders above 1000" -> {"name": "dynamicselect", "tableName": "orders", "condition": "customer_name = 'John' AND total_amount > 1000"}
+  - User: "Show sales sorted by amount highest first" -> {"name": "dynamicselect", "tableName": "sales", "orderBy": "amount", "orderDirection": "DESC"}
+  - User: "Show products containing phone in name" -> {"name": "dynamicselect", "tableName": "sales", "condition": "product_name ILIKE '%phone%'"}
+  - User: "Show sales with amount between 200 and 500" -> {"name": "dynamicselect", "tableName": "sales", "condition": "amount BETWEEN 200 AND 500"}
   - User: "Show me 3 rows from sales" -> {"name": "limitrows", "tableName": "sales", "limit": 3}
   - User: "Filter products by sale date in 2025" -> {"name": "filterbydate", "year": 2025}
   - User: "Show products available on 24th December 2025" -> {"name": "filterbydate", "year": 2025, "month": 12, "day": 24}
@@ -56,25 +78,21 @@ export class OllamaClient {
   - User: "Insert order for John who bought 2 Laptops worth 2400 on 2025-08-10" -> {"name": "dynamicinsert", "tableName": "orders", "customerName": "John", "productName": "Laptop", "quantity": 2, "totalAmount": 2400, "orderDate": "2025-08-10"}
   - User: "Delete Laptop from sales" -> {"name": "dynamicdelete", "tableName": "sales", "condition": "product_name = 'Laptop'"}
   - User: "How many orders did each customer make?" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "COUNT", "column": "*", "groupBy": "customer_name"}
+  - User: "Show customers who spent more than 1000 in total" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "SUM", "column": "total_amount", "groupBy": "customer_name", "having": "SUM(total_amount) > 1000"}
   - User: "Update sale date of Laptop to 2025-10-10" -> {"name": "dynamicupdate", "tableName": "sales", "column": "sale_date", "value": "2025-10-10", "condition": "product_name = 'Laptop'"}
   - User: "Add a discount column to sales" -> {"name": "dynamicalter", "tableName": "sales", "operation": "ADD", "columnName": "discount", "columnType": "NUMERIC(10,2)"}
   - User: "Create a table called employees with name and salary" -> {"name": "dynamiccreatetable", "tableName": "employees", "columns": "name VARCHAR(100), salary NUMERIC(10,2)"}
   - User: "Drop the employees table" -> {"name": "dynamicdroptable", "tableName": "employees"}
-  - User: "Show sales sorted by amount" -> {"name": "dynamicselect", "tableName": "sales", "orderBy": "amount", "orderDirection": "ASC"}
-  - User: "Show sales sorted by amount highest first" -> {"name": "dynamicselect", "tableName": "sales", "orderBy": "amount", "orderDirection": "DESC"}
-  - User: "Show orders sorted by order date" -> {"name": "dynamicselect", "tableName": "orders", "orderBy": "order_date", "orderDirection": "ASC"}
-  - User: "Show customers who spent more than 1000 in total" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "SUM", "column": "total_amount", "groupBy": "customer_name", "having": "SUM(total_amount) > 1000"}
-  - User: "Show total quantity of each product where total spent is more than 1000" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "SUM", "column": "quantity", "groupBy": "product_name", "having": "SUM(total_amount) > 1000"}
-  - User: "Show John's orders above 1000" -> {"name": "dynamicselect", "tableName": "orders", "condition": "customer_name = 'John' AND total_amount > 1000"}
-  - User: "Show sales with amount between 200 and 500" -> {"name": "dynamicselect", "tableName": "sales", "condition": "amount >= 200 AND amount <= 500"}
-  - User: "Show orders where total amount is between 500 and 2000" -> {"name": "dynamicselect", "tableName": "orders", "condition": "total_amount BETWEEN 500 AND 2000"}
-  - User: "Show orders from John or Sarah" -> {"name": "dynamicselect", "tableName": "orders", "condition": "customer_name = 'John' OR customer_name = 'Sarah'"}
-  - User: "Show products containing phone in name" -> {"name": "dynamicselect", "tableName": "sales", "condition": "product_name ILIKE '%phone%'"}
-  - User: "Find customers whose name starts with J" -> {"name": "dynamicselect", "tableName": "orders", "condition": "customer_name ILIKE 'J%'"}
-  - User: "Show products ending with s" -> {"name": "dynamicselect", "tableName": "sales", "condition": "product_name ILIKE '%s'"}
   - User: "Show all orders with their product details" -> {"name": "dynamicjoin", "table1": "orders", "table2": "sales", "joinOn": "orders.product_name = sales.product_name"}
-  - User: "Show John's orders with product sale dates" -> {"name": "dynamicjoin", "table1": "orders", "table2": "sales", "joinOn": "orders.product_name = sales.product_name", "condition": "orders.customer_name = 'John'"}
-  - User: "Show orders with product details sorted by total amount" -> {"name": "dynamicjoin", "table1": "orders", "table2": "sales", "joinOn": "orders.product_name = sales.product_name", "orderBy": "orders.total_amount", "orderDirection": "DESC"}
+  - User: "Show John's orders with product sale dates sorted by total amount" -> {"name": "dynamicjoin", "table1": "orders", "table2": "sales", "joinOn": "orders.product_name = sales.product_name", "condition": "orders.customer_name = 'John'", "orderBy": "orders.total_amount", "orderDirection": "DESC"}
+  - User: "Add a product Mouse worth 200 on 2025-10-10" -> {"name": "dynamicinsert", "tableName": "sales", "columns": "product_name, amount, sale_date", "values": "Mouse, 200, 2025-10-10"}
+  - User: "Insert order for John who bought 2 Laptops worth 2400 on 2025-08-10" -> {"name": "dynamicinsert", "tableName": "orders", "columns": "customer_name, product_name, quantity, total_amount, order_date", "values": "John, Laptop, 2, 2400, 2025-08-10"}
+  - User: "Insert into customers John with email john@email.com city Dubai phone 0501234567" -> {"name": "dynamicinsert", "tableName": "customers", "columns": "customer_name, email, city, phone_number", "values": "John, john@email.com, Dubai, 0501234567"}
+  - User: "Show all orders with their product details" -> {"name": "dynamicjoin", "table1": "orders", "table2": "sales", "joinOn": "orders.product_name = sales.product_name"}
+  - User: "Show orders from customers in London" -> {"name": "dynamicjoin", "table1": "orders", "table2": "customers", "joinOn": "orders.customer_name = customers.customer_name", "condition": "customers.city = 'London'"}
+  - User: "Show all products ordered by customers from Dubai with sale dates" -> {"name": "dynamicjoin", "table1": "orders", "table2": "sales", "joinOn": "orders.product_name = sales.product_name", "table3": "customers", "joinOn2": "orders.customer_name = customers.customer_name", "condition": "customers.city = 'Dubai'"}
+  - User: "Show John's orders with his city and email" -> {"name": "dynamicjoin", "table1": "orders", "table2": "customers", "joinOn": "orders.customer_name = customers.customer_name", "condition": "customers.customer_name = 'John'"}
+
   
   User Question: "${userPrompt}"
   Only JSON. No extra conversational text or markdown code blocks.
