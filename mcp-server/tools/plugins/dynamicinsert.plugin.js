@@ -1,9 +1,10 @@
 import pool from '../../db.js';
 
-const formatDate = (dateStr) => {
-  if (!dateStr) return dateStr;
-  const date = new Date(dateStr);
-  if (isNaN(date.getTime())) return dateStr;
+const formatDate = (valueStr) => {
+  // Only process if it looks like a date (contains dashes and matches date pattern)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(valueStr)) return valueStr;
+  const date = new Date(valueStr);
+  if (isNaN(date.getTime())) return valueStr;
   return date.toISOString().split('T')[0];
 };
 

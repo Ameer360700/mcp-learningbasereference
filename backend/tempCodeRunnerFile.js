@@ -1,1 +1,1 @@
-http://localhost:4000/sse
+Insert order for John who bought 2 Laptops worth 2400 on 2025-08-10

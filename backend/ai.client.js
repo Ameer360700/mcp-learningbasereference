@@ -92,6 +92,7 @@ export class OllamaClient {
   - User: "Show orders from customers in London" -> {"name": "dynamicjoin", "table1": "orders", "table2": "customers", "joinOn": "orders.customer_name = customers.customer_name", "condition": "customers.city = 'London'"}
   - User: "Show all products ordered by customers from Dubai with sale dates" -> {"name": "dynamicjoin", "table1": "orders", "table2": "sales", "joinOn": "orders.product_name = sales.product_name", "table3": "customers", "joinOn2": "orders.customer_name = customers.customer_name", "condition": "customers.city = 'Dubai'"}
   - User: "Show John's orders with his city and email" -> {"name": "dynamicjoin", "table1": "orders", "table2": "customers", "joinOn": "orders.customer_name = customers.customer_name", "condition": "customers.customer_name = 'John'"}
+  - User: "Show total amount spent by customers from New York" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "SUM", "column": "total_amount", "groupBy": "orders.customer_name", "joinTable": "customers", "joinOn": "orders.customer_name = customers.customer_name", "condition": "customers.city = 'New York'", "orderBy": "result", "orderDirection": "DESC"}
 
   
   User Question: "${userPrompt}"

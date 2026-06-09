@@ -37,7 +37,7 @@ export default {
       query += ` ORDER BY ${orderBy} ${direction}`;
     }
 
-    const result = await pool.query(query);
+     const result = await pool.query(query);
 
     if (result.rows.length === 0) {
       return `No matching data found.`;

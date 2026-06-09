@@ -5,31 +5,52 @@ export default {
   category: "database",
   description: "Perform aggregate operations on any table with optional grouping and filtering",
   params: {
-    tableName: "string",
-    aggregateFunction: "string",
-    column: "string",
-    groupBy: "string?",
-    having: "string?"
-  },
-  handler: async ({ tableName, aggregateFunction, column, groupBy, having }) => {
+  tableName: "string",
+  aggregateFunction: "string",
+  column: "string",
+  groupBy: "string?",
+  having: "string?",
+  joinTable: "string?",
+  joinOn: "string?",
+  condition: "string?",
+  orderBy: "string?",          
+  orderDirection: "string?"  
+},
+  handler: async ({ tableName, aggregateFunction, column, groupBy, having, joinTable, joinOn, condition, orderBy, orderDirection }) => {
 
     const hasGroupBy = groupBy !== null && groupBy !== undefined;
     const hasHaving = having !== null && having !== undefined;
+    const hasJoin = joinTable !== null && joinTable !== undefined;
+    const hasCondition = condition !== null && condition !== undefined;
+    const hasOrderBy = orderBy !== null && orderBy !== undefined;
+    const direction = orderDirection === "DESC" ? "DESC" : "ASC";
+    const groupByClause = hasJoin && groupBy && !groupBy.includes('.') ? `${tableName}.${groupBy}` : groupBy;
 
-    let query = `SELECT ${hasGroupBy ? groupBy + ',' : ''} ${aggregateFunction}(${column}) AS result 
+   let query = `SELECT ${hasGroupBy ? groupByClause + ',' : ''} 
+                 ${aggregateFunction}(${column}) AS result 
                  FROM ${tableName}`;
 
+    if (hasJoin) {
+      query += ` INNER JOIN ${joinTable} ON ${joinOn}`;
+    }
+
+    if (hasCondition) {
+      query += ` WHERE ${condition}`;
+    }
+
     if (hasGroupBy) {
-      query += ` GROUP BY ${groupBy}`;
+      query += ` GROUP BY ${groupByClause}`;
     }
 
     if (hasHaving) {
       query += ` HAVING ${having}`;
     }
 
-    if (hasGroupBy) {
-      query += ` ORDER BY result DESC`;
+    if (hasOrderBy) {
+      query += ` ORDER BY ${orderBy} ${direction}`;
     }
+
+    console.log('Generated query:', query);
 
     const result = await pool.query(query);
 
@@ -41,6 +62,6 @@ export default {
       Object.entries(row).map(([key, value]) => `${key}: ${value}`).join(' | ')
     ).join('\n');
 
-    return `Aggregate results from ${tableName}:\n${summary}`;
+    return `Aggregate results:\n${summary}`;
   }
 };
