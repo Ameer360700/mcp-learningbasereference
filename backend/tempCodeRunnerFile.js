@@ -1,1 +1,1 @@
-Insert order for John who bought 2 Laptops worth 2400 on 2025-08-10
+Update sale date of Laptop to 2025-10-10

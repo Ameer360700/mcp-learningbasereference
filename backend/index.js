@@ -4,11 +4,11 @@ import { OllamaClient } from './ai.client.js';
 import { SummarizerClient } from './ai.summarizer.js';
 
 async function main() {
-  console.log("=== MCP Calculator with Clean Architecture ===\n");
+  console.log("=== MCP Database Chatbot ===\n");
 
   // 1. Initialize clients
   const mcp = new CalculatorMCPClient();
-  const ai = new OllamaClient();           // qwen2.5:3b
+  const ai = new OllamaClient();            // qwen2.5:7b
   const summarizer = new SummarizerClient(); // llama3.2:3b
 
   // 2. Connect to MCP server
@@ -26,18 +26,49 @@ async function main() {
 
   const askUser = (q) => new Promise(resolve => rl.question(q, resolve));
   let running = true;
+  let lastArgs = null;
+  let context = '';
+
+  const isFollowUp = (prompt) => {
+    const followUpWords = ['now', 'filter', 'sort', 'show only', 'also', 'refine', 'add'];
+    const tableWords = ['sales', 'orders', 'customers', 'payments'];
+    const hasFollowUp = followUpWords.some(w => prompt.toLowerCase().includes(w));
+    const hasTable = tableWords.some(w => prompt.toLowerCase().includes(w));
+    return hasFollowUp && !hasTable;
+  };
 
   while (running) {
     const userPrompt = await askUser("\n🧮 Enter prompt: ");
     if (!userPrompt.trim()) continue;
 
-    const decision = await ai.getToolDecision(userPrompt, tools);
-    console.log(`🤖 AI decides: ${decision.name}(${decision.a}, ${decision.b})`);
+    // Reset context
+    if (userPrompt.toLowerCase() === 'reset') {
+      context = '';
+      lastArgs = null;
+      console.log("🔄 Context cleared!");
+      continue;
+    }
+
+    const schemaResult = await mcp.callTool("getschema", {});
+    const schema = JSON.parse(schemaResult);
+    console.log("📋 Available tables:", Object.keys(schema).join(", "));
+
+    let decision;
+
+    if (isFollowUp(userPrompt) && lastArgs) {
+      decision = await ai.getRefinedDecision(userPrompt, lastArgs, tools, schema);
+    } else {
+      decision = await ai.getToolDecision(userPrompt, tools, schema, context);
+    }
+
+    console.log(`🤖 AI decides: ${decision.name}`);
 
     const { name, ...args } = decision;
-    const result = await mcp.callTool(name, args);
+    lastArgs = { name, ...args };
 
+    const result = await mcp.callTool(name, args);
     const revisedResult = await summarizer.getSummarizeResult(userPrompt, result);
+    context = await summarizer.summarizeContext(userPrompt, revisedResult);
     console.log(`✅ Result: ${revisedResult}`);
 
     const again = await askUser("\nContinue? (yes/no): ");
