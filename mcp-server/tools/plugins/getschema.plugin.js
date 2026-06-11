@@ -1,5 +1,4 @@
 import { getTableSchemas } from '../../db.schema.js';
-
 export default {
   name: "getschema",
   category: "database",

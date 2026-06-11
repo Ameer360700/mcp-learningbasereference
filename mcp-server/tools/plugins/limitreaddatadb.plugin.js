@@ -1,5 +1,4 @@
 import pool from '../../db.js';
-
 const limitRows = async ({ tableName, limit }) => {
   const result = await pool.query(
     `SELECT * FROM ${tableName} LIMIT $1`, [limit]

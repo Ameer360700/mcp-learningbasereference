@@ -1,5 +1,4 @@
 import pool from '../../db.js';
-
 export default {
   name: "dynamicselect",
   category: "database",

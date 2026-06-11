@@ -1,5 +1,4 @@
 import pool from '../../db.js';
-
 const formatDate = (valueStr) => {
   // Only process if it looks like a date (contains dashes and matches date pattern)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(valueStr)) return valueStr;
