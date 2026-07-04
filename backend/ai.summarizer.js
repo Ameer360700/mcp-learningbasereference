@@ -16,7 +16,7 @@ export class SummarizerClient {
   }
 
   async summarizeContext(userPrompt, answer) {
-  const prompt = `Summarize in 1-2 sentences for context:
+    const prompt = `Summarize in 1-2 sentences for context:
 User asked: "${userPrompt}"
 Result: "${answer}"
 
@@ -32,23 +32,36 @@ Rules:
 - Include key filters, names, or values mentioned
 - Only plain text, no JSON`;
 
-  const response = await this.ask(prompt);
-  let cleaned = response.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-  return cleaned;
-}
+    const response = await this.ask(prompt);
+    let cleaned = response.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    return cleaned;
+  }
 
-async getSummarizeResult(userPrompt, answer) {
-  const prompt = `You are a data summarizer.
-Based on the user question: "${userPrompt}"
-Summarize this data in simple plain text sentences: "${answer}"
-Rules:
-- Never return raw JSON
-- Report EXACTLY what the data says
-- Include ALL fields
-- Keep it concise and readable`;
+  // NOTE: This should now only be called for tools NOT in
+  // format.util.js's RAW_DISPLAY_TOOLS list (e.g. dynamicaggregate,
+  // or insert/update/delete confirmations). Plain row listings from
+  // dynamicselect/dynamicjoin/limitrows/getschema should be formatted
+  // deterministically via formatRawResult() instead — an LLM (especially
+  // a small local one) will compress or drop rows once a result set
+  // gets long, which is a data-integrity risk, not just a style issue.
+  async getSummarizeResult(userPrompt, answer) {
+    const prompt = `You are formatting database results for a user. This is NOT a summarization task — you must reproduce every fact exactly, just presented more readably.
 
-  const response = await this.ask(prompt);
-  let cleaned = response.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-  return cleaned;
-}
+User asked: "${userPrompt}"
+Raw data: "${answer}"
+
+STRICT RULES:
+1. Do NOT omit any row, value, or entity present in the raw data.
+2. Do NOT paraphrase or round numbers — reproduce values exactly as given.
+3. One line per row/entity, using this exact format: "- {name or key}: {value}"
+4. Even if there are more than 20 rows, list all of them — never truncate or say "and others."
+5. Never return JSON or markdown code fences — plain text only.
+6. Do not add commentary, opinions, or extra sentences beyond presenting the data.
+
+Output the formatted data now.`;
+
+    const response = await this.ask(prompt);
+    let cleaned = response.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    return cleaned;
+  }
 }

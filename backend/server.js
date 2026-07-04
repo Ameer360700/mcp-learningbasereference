@@ -1,6 +1,5 @@
 import dotenv from 'dotenv';
 
-
 dotenv.config();
 import express from 'express';
 import cors from 'cors';
@@ -9,6 +8,7 @@ import { fileURLToPath } from 'url';
 import { CalculatorMCPClient } from './mcp.client.js';
 import { AgentClient } from './ai.client.js';
 import { SummarizerClient } from './ai.summarizer.js';
+import { formatRawResult, RAW_DISPLAY_TOOLS } from './format.util.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -26,6 +26,11 @@ const ai = new AgentClient();
 const summarizer = new SummarizerClient();
 
 // Context and last args per session
+// NOTE: these are still module-level/global, meaning concurrent users
+// will share and overwrite each other's context. Fine for single-user
+// local use, but flagging it here since it wasn't part of this round
+// of fixes — worth moving to a session-keyed store (e.g. keyed by a
+// cookie or client-generated session id) before multi-user use.
 let context = '';
 let lastArgs = null;
 
@@ -75,11 +80,20 @@ app.post('/chat', async (req, res) => {
     lastArgs = { name, ...args };
     const result = await mcp.callTool(name, args);
 
-    // Summarize
-    const revisedResult = await summarizer.getSummarizeResult(message, result);
+    // Format the result: deterministic JS formatting for raw row
+    // listings (no risk of an LLM dropping/altering data), LLM
+    // summarization only for short, narrative-friendly results like
+    // aggregates or insert/update/delete confirmations.
+    let revisedResult;
+    if (RAW_DISPLAY_TOOLS.includes(name)) {
+      revisedResult = formatRawResult(name, result);
+    } else {
+      revisedResult = await summarizer.getSummarizeResult(message, result);
+    }
+
     context = await summarizer.summarizeContext(message, revisedResult);
 
-    res.json({ 
+    res.json({
       result: revisedResult,
       tool: name,
       type: "success"
@@ -87,7 +101,7 @@ app.post('/chat', async (req, res) => {
 
   } catch (error) {
     console.error('Error:', error);
-    res.json({ 
+    res.json({
       result: `Error: ${error.message}`,
       type: "error"
     });

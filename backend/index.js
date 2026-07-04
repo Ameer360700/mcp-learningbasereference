@@ -2,6 +2,7 @@ import readline from 'readline';
 import { CalculatorMCPClient } from './mcp.client.js';
 import { AgentClient } from './ai.client.js';
 import { SummarizerClient } from './ai.summarizer.js';
+import { formatRawResult, RAW_DISPLAY_TOOLS } from './format.util.js';
 
 async function main() {
   console.log("=== MCP Database Chatbot ===\n");
@@ -67,7 +68,14 @@ async function main() {
     lastArgs = { name, ...args };
 
     const result = await mcp.callTool(name, args);
-    const revisedResult = await summarizer.getSummarizeResult(userPrompt, result);
+
+    let revisedResult;
+    if (RAW_DISPLAY_TOOLS.includes(name)) {
+      revisedResult = formatRawResult(name, result);
+    } else {
+      revisedResult = await summarizer.getSummarizeResult(userPrompt, result);
+    }
+
     context = await summarizer.summarizeContext(userPrompt, revisedResult);
     console.log(`✅ Result: ${revisedResult}`);
 
