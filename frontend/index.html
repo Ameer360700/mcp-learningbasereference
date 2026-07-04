@@ -19,7 +19,6 @@
             --input-border: rgba(255, 255, 255, 0.1);
             --bot-bubble-bg: rgba(255, 255, 255, 0.05);
         }
-
         body.light-theme {
             --bg-color: #F3C550;
             --splash-bg: #F3C550;
@@ -32,9 +31,7 @@
             --input-border: #e5e7eb;
             --bot-bubble-bg: #f3f4f6;
         }
-
         * { box-sizing: border-box; }
-
         body {
             background-color: var(--bg-color);
             overflow: hidden;
@@ -43,10 +40,9 @@
             height: 100vh; width: 100vw;
             margin: 0;
         }
-
-        .theme-text-primary  { color: var(--text-primary);  transition: color 0.3s ease; }
-        .theme-text-secondary{ color: var(--text-secondary); transition: color 0.3s ease; }
-        .theme-header-bg     { background-color: var(--header-bg); transition: background-color 0.3s ease; }
+        .theme-text-primary   { color: var(--text-primary);  transition: color 0.3s ease; }
+        .theme-text-secondary { color: var(--text-secondary); transition: color 0.3s ease; }
+        .theme-header-bg      { background-color: var(--header-bg); transition: background-color 0.3s ease; }
         .theme-input {
             background-color: var(--input-bg);
             border-color: var(--input-border);
@@ -59,8 +55,7 @@
             color: var(--text-secondary);
             transition: all 0.3s ease;
         }
-
-        /* ── Splash ── */
+        /* Splash */
         .splash-layer {
             background: var(--splash-bg);
             transition: opacity 0.8s cubic-bezier(0.77,0,0.175,1), visibility 0.8s, background 0.5s ease;
@@ -73,14 +68,11 @@
             100% { transform: scale(0.85) rotate(360deg); }
         }
         .splash-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-
-        /* splash logo per theme */
         .splash-logo-dark  { display: flex; }
         .splash-logo-light { display: none; }
         body.light-theme .splash-logo-dark  { display: none; }
         body.light-theme .splash-logo-light { display: flex; }
-
-        /* ── Mix background ── */
+        /* Mix background */
         .mix-background {
             background:
                 linear-gradient(135deg, rgba(229,179,58,0.08) 0%, rgba(20,19,17,0) 50%),
@@ -89,16 +81,15 @@
             background-attachment: fixed;
             transition: background 0.5s ease;
         }
-        body.light-theme .mix-background  { background: var(--bg-color); }
-        body.light-theme .spiral-overlay  { opacity: 0; }
+        body.light-theme .mix-background { background: var(--bg-color); }
+        body.light-theme .spiral-overlay { opacity: 0; }
         .spiral-overlay {
             position: absolute; inset: 0;
             background-image: radial-gradient(circle at 50% 120%, transparent 30%, rgba(229,179,58,0.02) 40%, transparent 60%);
             pointer-events: none; opacity: 0.6;
             transition: opacity 0.5s ease;
         }
-
-        /* ── Chat glass (full panel) ── */
+        /* Chat glass */
         .chat-glass {
             background: var(--chat-bg);
             backdrop-filter: blur(20px);
@@ -107,20 +98,17 @@
             box-shadow: 0 20px 50px rgba(0,0,0,0.15);
             transition: background 0.5s ease, border 0.5s ease;
         }
-
-        /* ── Scrollbar ── */
+        /* Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(229,179,58,0.3); border-radius: 9999px; }
-
-        /* ── Message animations ── */
+        /* Message animations */
         .message-enter { animation: msgIn 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards; }
         @keyframes msgIn {
             0%   { opacity: 0; transform: translateY(16px) scale(0.96); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-
-        /* ── Typing dots ── */
+        /* Typing dots */
         .typing-dot {
             width: 7px; height: 7px; border-radius: 50%;
             background: rgba(229,179,58,0.6);
@@ -133,30 +121,67 @@
             0%,60%,100% { transform: translateY(0); opacity: 0.4; }
             30%          { transform: translateY(-6px); opacity: 1; }
         }
-
-        /* ── Tool badge ── */
+        /* Tool badge */
         .tool-badge {
             font-size: 0.65rem; padding: 2px 8px; border-radius: 9999px;
             background: rgba(229,179,58,0.12); color: #E5B33A;
             border: 1px solid rgba(229,179,58,0.2);
             font-family: 'Poppins', monospace; letter-spacing: 0.05em;
         }
-        body.light-theme .tool-badge { background: rgba(229,179,58,0.15); color: #b8860b; border-color: rgba(229,179,58,0.3); }
-
-        /* ── Send button loading ── */
+        body.light-theme .tool-badge {
+            background: rgba(229,179,58,0.15); color: #b8860b;
+            border-color: rgba(229,179,58,0.3);
+        }
+        /* Send button loading */
         .btn-loading { animation: btnPulse 1s infinite; pointer-events: none; opacity: 0.7; }
         @keyframes btnPulse {
             0%,100% { box-shadow: 0 0 0 0 rgba(229,179,58,0.4); }
             50%      { box-shadow: 0 0 0 8px rgba(229,179,58,0); }
         }
-
-        /* ── Error bubble ── */
-        .error-bubble { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.2); color: #f87171; }
-        body.light-theme .error-bubble { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
-
-        /* ══════════════════════════════════════
-           IDLE STATE  — full-screen centered
-        ══════════════════════════════════════ */
+        /* Error bubble */
+        .error-bubble {
+            background: rgba(239,68,68,0.08);
+            border-color: rgba(239,68,68,0.2);
+            color: #f87171;
+        }
+        body.light-theme .error-bubble {
+            background: #fef2f2; border-color: #fecaca; color: #dc2626;
+        }
+        /* Top Bar */
+        #top-bar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 12px 24px;
+            gap: 8px;
+        }
+        .top-bar-btn {
+            color: rgba(255, 255, 255, 0.6);
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .top-bar-btn:hover {
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        body.light-theme .top-bar-btn {
+            color: rgba(0, 0, 0, 0.5);
+        }
+        body.light-theme .top-bar-btn:hover {
+            color: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.08);
+        }
+        /* Idle Screen */
         #idle-screen {
             position: fixed; inset: 0; z-index: 20;
             display: flex; flex-direction: column;
@@ -168,24 +193,17 @@
             opacity: 0; pointer-events: none;
             transform: translateY(-20px);
         }
-
-        /* idle logo variants */
         .idle-logo-dark  { display: flex; }
         .idle-logo-light { display: none; }
         body.light-theme .idle-logo-dark  { display: none; }
         body.light-theme .idle-logo-light { display: flex; }
-
-        /* idle input bar */
         #idle-input-wrap {
             margin-top: 2rem;
             width: 100%;
             max-width: 680px;
             padding: 0 1.5rem;
         }
-
-        /* ══════════════════════════════════════
-           CHAT PANEL — hidden until first send
-        ══════════════════════════════════════ */
+        /* Chat Panel */
         #chat-panel {
             opacity: 0; pointer-events: none;
             transform: translateY(20px);
@@ -199,7 +217,21 @@
 </head>
 <body>
 
-    <!-- ── Splash ── -->
+    <!-- Top Bar: Reload + Idle Theme Toggle (hidden when chat active) -->
+    <div id="top-bar">
+        <button id="reload-btn" title="Reload page" class="top-bar-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+        </button>
+        <button id="idle-theme-toggle" title="Toggle theme" class="top-bar-btn">
+            <svg id="idle-theme-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Splash -->
     <div id="splash-screen" class="splash-layer fixed inset-0 z-50 flex flex-col items-center justify-center">
         <div class="w-48 h-48 flex items-center justify-center animate-logo-intro">
             <div class="splash-logo-dark w-full h-full items-center justify-center">
@@ -220,7 +252,7 @@
                     <polygon points="100,50 100,68 143,68 135,50" fill="#E5B33A"/>
                     <polygon points="150,100 150,135 185,100 150,100" fill="#E5B33A"/>
                     <polygon points="150,100 132,100 132,143 150,135" fill="#E5B33A"/>
-                    <polygon points="100,150 65,150 100,185 100,150" fill="#E5B33A"/>
+                    <polygon points="100,150 65,150 100,185 100,150" filly="#E5B33A"/>
                     <polygon points="100,150 100,132 57,132 65,150" fill="#E5B33A"/>
                     <polygon points="50,100 50,65 15,100 50,100" fill="#E5B33A"/>
                     <polygon points="50,100 68,100 68,57 50,65" fill="#E5B33A"/>
@@ -230,11 +262,9 @@
         <h1 class="theme-text-primary tracking-[0.2em] font-light text-xl mt-6 opacity-80 uppercase">QueryQ</h1>
     </div>
 
-    <!-- ── IDLE SCREEN (Gemini-style) ── -->
+    <!-- Idle Screen -->
     <div id="idle-screen" class="mix-background">
         <div class="spiral-overlay"></div>
-
-        <!-- Logo -->
         <div class="idle-logo-dark w-20 h-20 bg-[#E5B33A] rounded-2xl items-center justify-center p-3 shadow-lg" style="box-shadow:0 8px 32px rgba(229,179,58,0.35)">
             <svg viewBox="0 0 200 200" class="w-full h-full">
                 <polygon points="100,50 135,50 100,15 100,50" fill="#fff"/>
@@ -259,11 +289,7 @@
                 <polygon points="50,100 68,100 68,57 50,65" fill="#E5B33A"/>
             </svg>
         </div>
-
-        <!-- Name -->
         <h2 class="theme-text-primary text-3xl font-semibold tracking-wide mt-4">QueryQ</h2>
-
-        <!-- Input bar -->
         <div id="idle-input-wrap">
             <form id="idle-form" class="flex gap-3 items-center">
                 <input
@@ -273,11 +299,7 @@
                     autocomplete="off"
                     class="flex-1 theme-input border rounded-xl px-4 py-3 text-sm placeholder-gray-400 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/30"
                 >
-                <button
-                    type="submit"
-                    id="idle-send-btn"
-                    class="bg-[#E5B33A] hover:bg-[#cfa130] text-black font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-lg shadow-amber-500/20"
-                >
+                <button type="submit" class="bg-[#E5B33A] hover:bg-[#cfa130] text-black font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-lg shadow-amber-500/20">
                     <span>Send</span>
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
@@ -287,12 +309,10 @@
         </div>
     </div>
 
-    <!-- ── CHAT PANEL (appears after first message) ── -->
+    <!-- Chat Panel -->
     <div class="mix-background fixed inset-0 flex items-center justify-center p-4 sm:p-6 md:p-8" id="chat-panel">
         <div class="spiral-overlay"></div>
-
         <div class="chat-glass relative w-full max-w-4xl h-[85vh] rounded-2xl flex flex-col overflow-hidden z-10">
-
             <!-- Header -->
             <div class="px-6 py-4 theme-header-bg border-b border-amber-500/10 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-4">
@@ -320,8 +340,9 @@
                     <button id="reset-btn" class="text-xs text-amber-500/60 hover:text-amber-500 transition-colors px-3 py-1.5 rounded-lg hover:bg-amber-500/10 border border-amber-500/20 cursor-pointer font-medium">
                         Reset Context
                     </button>
-                    <button id="theme-toggle" class="text-amber-500 hover:text-amber-400 transition-colors p-2 rounded-full hover:bg-amber-500/10 cursor-pointer">
-                        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                    <!-- Chat panel theme toggle — unique ID -->
+                    <button id="chat-theme-toggle" title="Toggle theme" class="text-amber-500 hover:text-amber-400 transition-colors p-2 rounded-full hover:bg-amber-500/10 cursor-pointer">
+                        <svg id="chat-theme-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
                         </svg>
                     </button>
@@ -331,10 +352,8 @@
                     </div>
                 </div>
             </div>
-
             <!-- Messages -->
             <div class="flex-1 overflow-y-auto p-6 space-y-4" id="chat-messages"></div>
-
             <!-- Input -->
             <div class="p-4 theme-header-bg border-t border-amber-500/10 shrink-0">
                 <form id="chat-form" class="flex gap-3 items-center">
@@ -345,11 +364,7 @@
                         autocomplete="off"
                         class="flex-1 theme-input border rounded-xl px-4 py-3 text-sm placeholder-gray-400 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/30"
                     >
-                    <button
-                        type="submit"
-                        id="send-btn"
-                        class="bg-[#E5B33A] hover:bg-[#cfa130] text-black font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-lg shadow-amber-500/20"
-                    >
+                    <button type="submit" id="send-btn" class="bg-[#E5B33A] hover:bg-[#cfa130] text-black font-semibold text-sm px-5 py-3 rounded-xl transition-all duration-200 active:scale-95 flex items-center gap-2 shadow-lg shadow-amber-500/20">
                         <span id="btn-text">Send</span>
                         <svg id="btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
@@ -363,13 +378,65 @@
     <script>
     document.addEventListener('DOMContentLoaded', () => {
 
-        // ── Helper functions ──
+        // Element refs
+        const splash          = document.getElementById('splash-screen');
+        const idleScreen      = document.getElementById('idle-screen');
+        const chatPanel       = document.getElementById('chat-panel');
+        const idleForm        = document.getElementById('idle-form');
+        const idleInput       = document.getElementById('idle-input');
+        const chatForm        = document.getElementById('chat-form');
+        const userInput       = document.getElementById('user-input');
+        const chatMessages    = document.getElementById('chat-messages');
+        const sendBtn         = document.getElementById('send-btn');
+        const btnText         = document.getElementById('btn-text');
+        const btnIcon         = document.getElementById('btn-icon');
+        const resetBtn        = document.getElementById('reset-btn');
+        const reloadBtn       = document.getElementById('reload-btn');
+        const idleThemeToggle = document.getElementById('idle-theme-toggle');
+        const idleThemeIcon   = document.getElementById('idle-theme-icon');
+        const chatThemeToggle = document.getElementById('chat-theme-toggle');
+        const chatThemeIcon   = document.getElementById('chat-theme-icon');
+
+        const API_URL = 'http://localhost:3000/chat';
+
+        // Icon helpers — always update BOTH icons together
         function setSunIcon() {
-            document.getElementById('theme-icon').innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />`;
+            const path = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />`;
+            idleThemeIcon.innerHTML = path;
+            chatThemeIcon.innerHTML = path;
         }
         function setMoonIcon() {
-            document.getElementById('theme-icon').innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />`;
+            const path = `<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />`;
+            idleThemeIcon.innerHTML = path;
+            chatThemeIcon.innerHTML = path;
         }
+
+        // Shared toggle logic
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            localStorage.setItem('mcp-theme', isLight ? 'light' : 'dark');
+            isLight ? setMoonIcon() : setSunIcon();
+        }
+
+        // Theme persistence
+        const savedTheme = localStorage.getItem('mcp-theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-theme');
+            setMoonIcon();
+        }
+
+        // Attach both toggles to same function
+        idleThemeToggle.addEventListener('click', toggleTheme);
+        chatThemeToggle.addEventListener('click', toggleTheme);
+
+        // Reload
+        reloadBtn.addEventListener('click', () => window.location.reload());
+
+        // Splash
+        setTimeout(() => splash.classList.add('splash-hidden'), 2000);
+
+        // Helpers
         function scrollToBottom() { chatMessages.scrollTop = chatMessages.scrollHeight; }
         function escapeHtml(t) {
             return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -430,48 +497,15 @@
             }
         }
 
-        // ── Element refs ──
-        const splash       = document.getElementById('splash-screen');
-        const idleScreen   = document.getElementById('idle-screen');
-        const chatPanel    = document.getElementById('chat-panel');
-        const idleForm     = document.getElementById('idle-form');
-        const idleInput    = document.getElementById('idle-input');
-        const chatForm     = document.getElementById('chat-form');
-        const userInput    = document.getElementById('user-input');
-        const chatMessages = document.getElementById('chat-messages');
-        const themeToggle  = document.getElementById('theme-toggle');
-        const sendBtn      = document.getElementById('send-btn');
-        const btnText      = document.getElementById('btn-text');
-        const btnIcon      = document.getElementById('btn-icon');
-        const resetBtn     = document.getElementById('reset-btn');
-
-        const API_URL = 'http://localhost:3000/chat';
-
-        // ── Theme persistence ──
-        const savedTheme = localStorage.getItem('mcp-theme');
-        if (savedTheme === 'light') { document.body.classList.add('light-theme'); setMoonIcon(); }
-
-        themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('light-theme');
-            const isLight = document.body.classList.contains('light-theme');
-            localStorage.setItem('mcp-theme', isLight ? 'light' : 'dark');
-            isLight ? setMoonIcon() : setSunIcon();
-        });
-
-        // ── Splash ──
-        setTimeout(() => {
-            splash.classList.add('splash-hidden');
-        }, 2000);
-
-        // ── Idle ↔ Chat ──
+        // Idle <-> Chat transition
         let started = false;
 
         function activateChat(firstMessage) {
             if (started) return;
             started = true;
+            idleThemeToggle.style.display = 'none'; // hide idle toggle, chat has its own
             idleScreen.classList.add('hidden-idle');
             chatPanel.classList.add('active');
-            // move first message into chat
             if (firstMessage) {
                 addUserBubble(firstMessage);
                 sendToServer(firstMessage);
@@ -484,6 +518,7 @@
             chatMessages.innerHTML = '';
             chatPanel.classList.remove('active');
             idleScreen.classList.remove('hidden-idle');
+            idleThemeToggle.style.display = ''; // restore idle toggle
             idleInput.value = '';
         }
 
@@ -507,7 +542,6 @@
             }
         }
 
-        // idle form submit → activate chat
         idleForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const text = idleInput.value.trim();
@@ -515,7 +549,6 @@
             activateChat(text);
         });
 
-        // chat form submit → continue conversation
         chatForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const text = userInput.value.trim();
@@ -525,7 +558,6 @@
             await sendToServer(text);
         });
 
-        // reset → back to idle
         resetBtn.addEventListener('click', async () => {
             try {
                 await fetch(API_URL, {

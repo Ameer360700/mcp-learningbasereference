@@ -4,3 +4,15 @@ node_modules/
 *.db
 package-lock.json
 tempCodeRunnerFile.js
+
+# Environment variables
+.env
+backend/.env
+
+# Node
+node_modules/
+package-lock.json
+
+# Temp files
+tempCodeRunnerFile.js
+**/tempCodeRunnerFile.js

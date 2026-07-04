@@ -1,6 +1,6 @@
 import readline from 'readline';
 import { CalculatorMCPClient } from './mcp.client.js';
-import { OllamaClient } from './ai.client.js';
+import { AgentClient } from './ai.client.js';
 import { SummarizerClient } from './ai.summarizer.js';
 
 async function main() {
@@ -8,7 +8,7 @@ async function main() {
 
   // 1. Initialize clients
   const mcp = new CalculatorMCPClient();
-  const ai = new OllamaClient();            // qwen2.5:7b
+  const ai = new AgentClient();            // deepseek-v4-pro
   const summarizer = new SummarizerClient(); // llama3.2:3b
 
   // 2. Connect to MCP server

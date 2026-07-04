@@ -1,9 +1,13 @@
+import dotenv from 'dotenv';
+
+
+dotenv.config();
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { CalculatorMCPClient } from './mcp.client.js';
-import { OllamaClient } from './ai.client.js';
+import { AgentClient } from './ai.client.js';
 import { SummarizerClient } from './ai.summarizer.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -18,7 +22,7 @@ app.use(express.static(path.join(__dirname, '../frontend')));
 
 // Initialize clients
 const mcp = new CalculatorMCPClient();
-const ai = new OllamaClient();
+const ai = new AgentClient();
 const summarizer = new SummarizerClient();
 
 // Context and last args per session

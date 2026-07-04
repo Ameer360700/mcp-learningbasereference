@@ -1,18 +1,29 @@
-import axios from "axios";
+import dotenv from 'dotenv';
+dotenv.config();
 
-export class OllamaClient {
-  constructor(modelName = "qwen2.5:7b", url = "http://localhost:11434/api/generate") {
+import OpenAI from "openai";
+
+const openai = new OpenAI({
+  baseURL: "https://api.deepseek.com",
+  apiKey: process.env.DEEPSEEK_API_KEY
+});
+export class AgentClient {
+  constructor(modelName = "deepseek-v4-pro") {
     this.modelName = modelName;
-    this.url = url;
   }
 
   async ask(prompt) {
-    const response = await axios.post(this.url, {
+    // DeepSeek uses the standard OpenAI chat completions structure
+    const response = await openai.chat.completions.create({
       model: this.modelName,
-      prompt: prompt,
+      messages: [
+        { role: "user", content: prompt }
+      ],
       stream: false
     });
-    return response.data.response;
+
+    // Extract the text content from the OpenAI-style response object
+    return response.choices[0].message.content;
   }
 
   async getRefinedDecision(userPrompt, previousArgs, availableTools, schema) {
