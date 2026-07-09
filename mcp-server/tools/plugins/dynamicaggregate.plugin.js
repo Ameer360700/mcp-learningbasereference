@@ -41,9 +41,11 @@ export default {
       query += ` GROUP BY ${groupByClause}`;
     }
 
+    // Replace "result" with actual aggregate expression
     if (hasHaving) {
-      query += ` HAVING ${having}`;
-    }
+       const fixedHaving = having.replace(/\bresult\b/g, `${aggregateFunction}(${column})`);
+       query += ` HAVING ${fixedHaving}`;
+      }
 
     if (hasOrderBy) {
       query += ` ORDER BY ${orderBy} ${direction}`;

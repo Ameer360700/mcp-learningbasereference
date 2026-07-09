@@ -83,6 +83,16 @@ HAVING clause must always use an aggregate function.
 CORRECT: "having": "SUM(total_amount) > 1000"
 INCORRECT: "having": "total_amount > 1000"
 
+CRITICAL RULE FOR HAVING IN REFINED DECISION:
+having must always be a plain string, never an object.
+CORRECT: "having": "SUM(total_amount) > 2000"
+INCORRECT: "having": {"column": "total_amount", "operator": ">", "value": 2000}
+
+CRITICAL RULE FOR HAVING IN REFINED DECISION:
+HAVING must use the actual aggregate function, never the alias "result".
+CORRECT: "having": "SUM(total_amount) > 1000"
+INCORRECT: "having": "result > 1000"
+
 CRITICAL RULE FOR LIKE:
 Always use ILIKE instead of LIKE for case-insensitive search.
 - Contains: "product_name ILIKE '%word%'"
@@ -143,7 +153,7 @@ EXAMPLES:
 - User: "Show orders from customers in London" -> {"name": "dynamicjoin", "baseTable": "orders", "joins": "customers:orders.customer_name=customers.customer_name", "condition": "customers.city = 'London'"}
 - User: "Show all payments with customer city and order details" -> {"name": "dynamicjoin", "baseTable": "payments", "joins": "customers:payments.customer_name=customers.customer_name,orders:payments.order_id=orders.id"}
 - User: "Show all payments with customer city, order details and product sale dates" -> {"name": "dynamicjoin", "baseTable": "payments", "joins": "customers:payments.customer_name=customers.customer_name,orders:payments.order_id=orders.id,sales:orders.product_name=sales.product_name"}
-
+- User: "Show customers who spent more than 1000 in total" -> {"name": "dynamicaggregate", "tableName": "orders", "aggregateFunction": "SUM", "column": "total_amount", "groupBy": "customer_name", "having": "SUM(total_amount) > 1000", "orderBy": "result", "orderDirection": "DESC"}
 User Question: "${userPrompt}"
 Only JSON. No extra conversational text or markdown code blocks.`;
 
